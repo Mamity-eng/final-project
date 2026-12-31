@@ -1,0 +1,87 @@
+
+/* Form Container */
+.employer-form {
+  width: 100%;
+}
+
+/* Input Fields */
+.employer-form .form-control {
+  border: 1px solid #dce5f2;
+  background: #f8faff;
+  border-radius: 9px;
+  padding: 13px 15px;
+  font-size: 14px;
+  color: #172554;
+  transition: 0.3s ease;
+}
+
+.employer-form .form-control:focus {
+  border-color: #2563eb;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.employer-form .form-control::placeholder {
+  color: #94a3b8;
+}
+
+/* Checkbox */
+.employer-form .form-check-input {
+  border: 1px solid #94a3b8;
+  cursor: pointer;
+}
+
+.employer-form .form-check-input:checked {
+  background-color: #2563eb;
+  border-color: #2563eb;
+}
+
+.employer-form small {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.employer-form a {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+/* Register Button */
+.employer-form .btn-primary {
+  background: linear-gradient(135deg, #172554, #2563eb);
+  border: none;
+  padding: 13px;
+  font-size: 15px;
+  transition: 0.3s ease;
+}
+
+.employer-form .btn-primary:hover {
+  background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(37, 99, 235, 0.25);
+}
+
+.employer-form .btn-primary:disabled {
+  background: #94a3b8;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Login Text */
+.employer-form p {
+  color: #64748b;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  .employer-form .form-control {
+    font-size: 13px;
+    padding: 11px 12px;
+  }
+
+  .employer-form .btn-primary {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,56 @@
+
+.profile-page {
+  padding: 20px;
+}
+
+.profile-heading h2 {
+  color: #172554;
+  font-weight: 700;
+}
+
+.profile-heading p {
+  color: #7b8495;
+}
+
+.profile-card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #e8ebf1;
+  margin-bottom: 20px;
+}
+
+.profile-avatar {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  background: #e8edfa;
+  color: #172554;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 35px;
+}
+
+.profile-card:first-of-type {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.profile-card h4,
+.profile-card h5 {
+  color: #172554;
+  font-weight: 600;
+}
+
+.profile-card label {
+  color: #8490a3;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.profile-card p {
+  color: #26334d;
+  margin-bottom: 0;
+}

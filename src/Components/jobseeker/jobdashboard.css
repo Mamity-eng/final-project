@@ -1,0 +1,25 @@
+.almighty{
+    width: 78%;
+}
+/* .almighty {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    min-height: 100vh;
+    padding: 25px;
+    box-sizing: border-box;
+} */
+
+@media (max-width: 991px) {
+    .almighty {
+        margin-left: 0;
+        width: 100%;
+        padding: 75px 18px 20px;
+    }
+}
+
+@media (max-width: 930px) {
+    .almighty{
+        width: 100%;
+        /* margin: 0; */
+    }
+}

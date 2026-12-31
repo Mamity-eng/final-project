@@ -1,0 +1,137 @@
+
+.searchbar-container {
+  width: 90%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  padding: 10px 0;
+}
+
+.search-box {
+  width: 65%;
+  max-width: 650px;
+  height: 48px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.search-box .input-group-text {
+  background: #fff;
+  border: 1px solid #e5eaf2;
+  border-right: none;
+  color: #64748b;
+  padding-left: 15px;
+}
+
+.search-box .form-control {
+  border: 1px solid #e5eaf2;
+  border-left: none;
+  box-shadow: none;
+  font-size: 14px;
+}
+
+.search-box .form-control:focus {
+  border-color: #e5eaf2;
+}
+
+.search-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.profile-icon {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e8edff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0f34ad;
+  font-size: 25px;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.profile-info strong {
+  color: #0e38c0;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.profile-info span {
+  color: #8490a3;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .searchbar-container {
+    gap: 15px;
+  }
+
+  .search-box {
+    width: 60%;
+  }
+}
+
+/* Phones */
+@media (max-width: 576px) {
+  .searchbar-container {
+    gap: 10px;
+  }
+
+  .search-box {
+    width: 100%;
+    height: 43px;
+  }
+
+  .search-box .form-control {
+    font-size: 12px;
+    min-width: 0;
+  }
+
+  .search-profile {
+    gap: 7px;
+    display: none;
+  }
+
+  .profile-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 21px;
+  }
+
+  .profile-info strong {
+    font-size: 11px;
+  }
+
+  .profile-info span {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .searchbar-container {
+    gap: 7px;
+  }
+
+  .profile-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .profile-info strong {
+    font-size: 10px;
+  }
+}

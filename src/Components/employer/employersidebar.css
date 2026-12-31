@@ -1,0 +1,217 @@
+
+.emp-sidebar {
+    width: 280px;
+    height: 100vh;
+    background: linear-gradient(
+        180deg,
+        #00133d,
+        #001b50,
+        #00266c
+    );
+    color: white;
+    padding: 35px 22px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+/* Logo */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 45px;
+}
+
+.logo > i {
+    font-size: 40px;
+    color: #168aff;
+}
+
+.logo h3 {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.logo h3 span {
+    color: #168aff;
+}
+
+.logo p {
+    font-size: 12px;
+    margin: 3px 0 0;
+    color: #d5dced;
+}
+
+/* Navigation */
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.link {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 15px;
+    border-radius: 14px;
+    text-decoration: none;
+    color: #e0e8fa;
+    font-size: 15px;
+    transition: 0.3s ease;
+}
+
+.link i {
+    font-size: 21px;
+    width: 25px;
+}
+
+.link:hover {
+    background: rgba(0, 85, 255, 0.25);
+    color: white;
+}
+
+.link.active {
+    background: #064cff;
+    color: white;
+    box-shadow: 0 5px 15px rgba(0, 70, 255, 0.25);
+}
+
+/* Notification */
+
+.notification-count {
+    background: #ff334b;
+    color: white;
+    border-radius: 50%;
+    width: 23px;
+    height: 23px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    margin-left: auto;
+}
+
+/* Promotional Card */
+
+.promo {
+    margin-top: auto;
+    padding: 25px 15px;
+    text-align: center;
+    border: 1px solid #0753c9;
+    border-radius: 18px;
+    background: rgba(0, 30, 90, 0.5);
+}
+
+.promo > i {
+    font-size: 55px;
+    color: #14aaff;
+    margin-bottom: 15px;
+}
+
+.promo h5 {
+    font-size: 16px;
+    margin-bottom: 3px;
+    font-weight: 600;
+}
+
+.promo p {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.promo button {
+    background: #0875ff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 13px;
+}
+
+/* Desktop Sidebar */
+/* Desktop Sidebar */
+.emp-sidebar {
+    width: 300px;
+    height: 100vh;
+    min-height: 100vh;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+/* Hamburger Button */
+.sidebar-toggle {
+  display: none;
+  border: none;
+  background: #172554;
+  color: white;
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  font-size: 25px;
+  cursor: pointer;
+  z-index: 1002;
+  position: absolute;
+}
+
+/* Overlay */
+.sidebar-overlay {
+  display: none;
+}
+
+/* Mobile */
+@media (max-width: 960px) {
+  .sidebar-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 15px;
+    left: 87%;
+  }
+
+  .emp-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-width: 100%;
+    height: 100vh;
+    min-height: 100vh;
+    overflow-y: auto;
+    z-index: 1001;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    padding: 65px 20px 20px;
+  }
+
+  .emp-sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1000;
+  }
+
+  .promo {
+    margin-top: 30px;
+  }
+}
+
+/* Responsive */
+
+

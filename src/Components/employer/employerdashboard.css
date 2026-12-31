@@ -1,0 +1,9 @@
+.almighty{
+    width: 78%;
+}
+@media (max-width: 930px) {
+    .almighty{
+        width: 100%;
+        /* margin: 0; */
+    }
+}

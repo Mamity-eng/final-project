@@ -1,0 +1,119 @@
+
+.employer-job-card {
+    width: 380px;
+    max-width: 100%;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 18px;
+    border: 1px solid #e6ebf2;
+    box-shadow: 0 4px 15px rgba(4, 38, 88, 0.07);
+    transition: 0.3s ease;
+}
+
+.employer-job-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(4, 38, 88, 0.12);
+}
+
+.employer-job-card .job-heading {
+    color: #062b63;
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.employer-job-card .company-name {
+    color: #64748b;
+    font-size: 14px;
+    margin: 8px 0 15px;
+}
+
+.employer-job-card .company-logo {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    padding: 5px;
+    border-radius: 12px;
+    background: #f1f6ff;
+    border: 1px solid #e4ebf5;
+}
+
+.employer-job-card .job-status {
+    background: #e6f7ef;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 20px;
+    height: fit-content;
+}
+
+.employer-job-card .job-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin: 20px 0;
+}
+
+.employer-job-card .job-details p {
+    color: #53647b;
+    font-size: 13px;
+    margin: 0;
+}
+
+.employer-job-card .job-details i {
+    color: #1266d5;
+    margin-right: 7px;
+}
+
+.employer-job-card .application-info {
+    background: #f0f5ff;
+    border: 1px solid #e1eaff;
+    border-radius: 12px;
+    padding: 13px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 17px;
+}
+
+.employer-job-card .application-info span {
+    color: #53647b;
+    font-size: 13px;
+}
+
+.employer-job-card .application-info strong {
+    color: #0755b5;
+    font-size: 21px;
+}
+
+.employer-job-card .posted-date {
+    color: #8491a5;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.employer-job-card .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.employer-job-card .card-actions button {
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 13px;
+}
+
+@media (max-width: 576px) {
+    .employer-job-card {
+        width: 100%;
+        padding: 20px;
+        /* margin-left: 0px; */
+    }
+
+    .employer-job-card .card-actions button {
+        flex: 1;
+    }
+}

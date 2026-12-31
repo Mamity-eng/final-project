@@ -1,0 +1,101 @@
+.employer-welcome {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 19, 61, 0.88),
+            rgba(0, 38, 108, 0.4)
+        ),
+        url("/employer/image.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 98%;
+    min-height: 230px;
+    border-radius: 18px;
+    padding: 35px;
+    margin: 5px;
+
+    display: flex;
+    align-items: center;
+
+    color: white;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(0, 20, 60, 0.12);
+}
+
+.employer-welcome > div {
+    max-width: 500px;
+}
+.employer-name {
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        #69c4ff,
+        #b5d9ff
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.employer-welcome h2 {
+    font-size: 30px;
+    font-weight: 700;
+    color: white;
+    line-height: 1.4;
+}
+
+.employer-welcome h2 {
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        #69c4ff,
+        #b5d9ff
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.employer-welcome p {
+    color: #e0eaff;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 10px;
+}
+
+.employer-welcome button {
+    background: white;
+    color: #003477;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 13px;
+    margin-top: 8px;
+    transition: 0.3s ease;
+}
+
+.employer-welcome button:hover {
+    background: #dcecff;
+    color: #003477;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 576px) {
+    .employer-welcome {
+        min-height: 200px;
+        padding: 22px;
+        background-position: 60% center;
+    }
+
+    .employer-welcome h2 {
+        font-size: 23px;
+    }
+
+    .employer-welcome p {
+        font-size: 12px;
+    }
+}

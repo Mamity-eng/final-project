@@ -1,0 +1,13 @@
+.saved-jobs-container {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: stretch;
+}
+
+.saved-jobs-container > * {
+    flex: 1 1 320px;
+    max-width: 100%;
+    min-width: 280px;
+}

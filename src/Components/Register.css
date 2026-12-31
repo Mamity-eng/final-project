@@ -1,0 +1,289 @@
+
+/* MAIN REGISTER LAYOUT */
+
+.register {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* LEFT FIXED COLUMN */
+
+.first-column {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 40%;
+    height: 100vh;
+    min-height: 100vh;
+    padding: 32px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow-y: auto;
+    z-index: 10;
+    box-sizing: border-box;
+}
+
+.first-column > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 60px;
+    width: fit-content;
+    max-width: 100%;
+    border-radius: 30px;
+    padding: 8px 20px;
+    border-bottom: 5px solid blue;
+    font-size: 25px;
+}
+
+.first-column > .second-column {
+    margin-top: 30px;
+}
+
+/* LEFT COLUMN TEXT */
+
+.second-column h1 {
+    color: rgb(250, 248, 248);
+    font-size: clamp(2rem, 4vw, 4.375rem);
+    line-height: 1.15;
+    max-width: 80%;
+}
+
+.second-column p {
+    color: #000;
+    margin-top: 30px;
+    line-height: 1.6;
+}
+
+/* RIGHT FORM COLUMN */
+
+.forms {
+    width: 60%;
+    min-height: 100vh;
+    margin-left: 40%;
+    padding: 32px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* REGISTER HEADING */
+
+.register-heading {
+    width: 100%;
+    margin-bottom: 25px;
+    padding-top: 20px;
+}
+
+.register-heading h2 {
+    color: #172554;
+    font-size: 29px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+}
+
+.register-heading p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 0;
+    line-height: 1.6;
+}
+
+/* ACCOUNT CHOICE */
+
+.choose {
+    display: flex;
+    justify-content: space-between;
+    gap: 22px;
+    width: 100%;
+    margin: 25px 0;
+}
+
+.job-holder {
+    display: block;
+    width: 50%;
+    min-width: 0;
+    text-decoration: none;
+}
+
+.job-button {
+    width: 100%;
+    min-height: 220px;
+    height: 100%;
+    padding: 35px 20px;
+    border: 1px solid #e2eaf5;
+    border-radius: 10px;
+    background: #ffffff;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.job-button:hover {
+    transform: translateY(-6px);
+    border-color: #2563eb;
+    box-shadow: 0 12px 25px rgba(37, 99, 235, 0.12) !important;
+}
+
+.job-button:active {
+    background: linear-gradient(135deg, #EAF2FF, #F7FAFF);
+}
+
+.job-button h4 {
+    color: #172554;
+    font-size: 19px;
+    font-weight: 750;
+    margin-bottom: 8px;
+    text-decoration: none;
+}
+
+.job-button p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 0;
+    text-decoration: none;
+}
+
+/* ICON CIRCLE */
+
+.icon-circle {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    transition: 0.3s ease;
+}
+
+.icon-circle i {
+    font-size: 30px;
+    color: #2563eb;
+}
+
+.job-button:hover .icon-circle {
+    background: linear-gradient(135deg, #172554, #2563eb);
+}
+
+.job-button:hover .icon-circle i {
+    color: white !important;
+}
+
+/* TABLETS AND SMALL LAPTOPS */
+
+@media (max-width: 991.98px) {
+    .first-column {
+        width: 35%;
+        padding: 24px;
+    }
+
+    .forms {
+        width: 65%;
+        margin-left: 35%;
+        padding: 24px;
+    }
+
+    .second-column h1 {
+        max-width: 100%;
+        font-size: 2.5rem;
+    }
+
+    .choose {
+        gap: 15px;
+    }
+
+    .job-button {
+        padding: 25px 15px;
+    }
+}
+
+/* PHONES */
+
+@media (max-width: 767.98px) {
+    .register {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .first-column {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        height: auto;
+        min-height: 300px;
+        padding: 24px;
+        overflow: visible;
+    }
+
+    .forms {
+        width: 100%;
+        min-height: auto;
+        margin-left: 0;
+        padding: 24px 16px;
+    }
+
+    .second-column {
+        margin-top: 24px;
+    }
+
+    .second-column h1 {
+        font-size: 2rem;
+        line-height: 1.2;
+    }
+
+    .second-column p {
+        margin-top: 16px;
+    }
+
+    .register-heading {
+        padding-top: 10px;
+        text-align: center;
+    }
+
+    .register-heading h2 {
+        font-size: 24px;
+    }
+
+    .register-heading p {
+        font-size: 13px;
+    }
+
+    .choose {
+        gap: 12px;
+    }
+
+    .job-holder {
+        width: 50%;
+    }
+
+    .job-button {
+        min-height: 190px;
+        padding: 20px 10px;
+    }
+
+    .icon-circle {
+        width: 60px;
+        height: 60px;
+    }
+
+    .job-button h4 {
+        font-size: 17px;
+    }
+}
+
+/* VERY NARROW PHONES */
+
+@media (max-width: 420px) {
+    .choose {
+        flex-direction: column;
+    }
+
+    .job-holder {
+        width: 100%;
+    }
+}
