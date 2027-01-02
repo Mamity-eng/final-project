@@ -18,22 +18,29 @@ function ForgotPassword() {
     const handleEmailSubmit = (e) => {
         e.preventDefault();
 
+        const enteredEmail = email.trim();
+
+        const seekerKey = `Details_${enteredEmail}`;
+        const employerKey = `Employ-Details_${enteredEmail}`;
+
         const seeker = JSON.parse(
-            localStorage.getItem("Details") || "null"
+            localStorage.getItem(seekerKey) || "null"
         );
 
         const employer = JSON.parse(
-            localStorage.getItem("Employ-Details") || "null"
+            localStorage.getItem(employerKey) || "null"
         );
 
-        if (seeker?.values?.email === email) {
-            setUserKey("Details");
+        if (seeker?.values?.email === enteredEmail) {
+            setUserKey(seekerKey);
             setStep(2);
-        } 
-        else if (employer?.values?.email === email) {
-            setUserKey("Employ-Details");
+            setMessage("");
+        }
+        else if (employer?.values?.email === enteredEmail) {
+            setUserKey(employerKey);
             setStep(2);
-        } 
+            setMessage("");
+        }
         else {
             setMessage("Email address not found.");
         }
@@ -56,6 +63,12 @@ function ForgotPassword() {
         const user = JSON.parse(
             localStorage.getItem(userKey) || "null"
         );
+
+        if (!user) {
+            setMessage("Account not found. Please try again.");
+            setStep(1);
+            return;
+        }
 
         user.values.password = newPassword;
 
@@ -119,7 +132,10 @@ function ForgotPassword() {
                                 className="form-control mb-3"
                                 placeholder="Enter new password"
                                 value={newPassword}
-                                onChange={(e) => setNewPassword(e.target.value)}
+                                onChange={(e) => {
+                                    setNewPassword(e.target.value);
+                                    setMessage("");
+                                }}
                                 required
                             />
 
@@ -130,7 +146,10 @@ function ForgotPassword() {
                                 className="form-control"
                                 placeholder="Confirm new password"
                                 value={confirmPassword}
-                                onChange={(e) => setConfirmPassword(e.target.value)}
+                                onChange={(e) => {
+                                    setConfirmPassword(e.target.value);
+                                    setMessage("");
+                                }}
                                 required
                             />
 
