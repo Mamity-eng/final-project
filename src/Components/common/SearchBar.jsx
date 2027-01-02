@@ -1,4 +1,3 @@
-
 import "../common/Search.css";
 import { useSelector, useDispatch } from "react-redux";
 import { setSearch } from "../../assets/store/search";
@@ -6,10 +5,15 @@ import { useNavigate } from "react-router-dom";
 
 function Searchbar() {
   const navigate = useNavigate();
-  const profileDetails = JSON.parse(localStorage.getItem("Details")) || {};
-  const user = profileDetails.values || profileDetails;
-
   const dispatch = useDispatch();
+
+  const currentUser = localStorage.getItem("currentUser");
+
+  const profileDetails = currentUser
+    ? JSON.parse(localStorage.getItem(`Details_${currentUser}`) || "null")
+    : null;
+
+  const user = profileDetails?.values || profileDetails || {};
 
   const search = useSelector(
     (state) => state.search.searchValue
@@ -42,6 +46,7 @@ function Searchbar() {
           <strong>
             {user.firstname} {user.lastname}
           </strong>
+
           <span>{user.email}</span>
         </div>
       </div>
