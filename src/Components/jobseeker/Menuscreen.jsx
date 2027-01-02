@@ -3,27 +3,47 @@ import { Link } from "react-router-dom";
 import "./menu.css";
 import { useSelector } from "react-redux";
 
+
 function Menuscreen() {
-    const profileDetails = localStorage.getItem("Details");
-    let user = JSON.parse(profileDetails || "null");
+    const currentUser = localStorage.getItem("currentUser");
 
-    const applications = useSelector((state) => state.applications.applications);
-    const viewedJobs = useSelector((state) => state.viewedJobs.viewedJobs);
-    const savedJobs = useSelector((state) => state.savejobs.savejobs);
- 
-    const totalApplications = applications.length;
+    const profileDetails = currentUser
+        ? localStorage.getItem(`Details_${currentUser}`)
+        : null;
 
-    const pendingApplications = applications.filter(
+    const user = JSON.parse(profileDetails || "null");
+
+    const applications = useSelector((state) =>
+        state.applications.applications
+    );
+
+    const viewedJobs = useSelector((state) =>
+        state.viewedJobs.viewedJobs
+    );
+
+    const savedJobs = useSelector((state) =>
+        state.savejobs.savejobs
+    );
+
+    // Only count this jobseeker's applications
+    const userApplications = applications.filter(
+        (app) => app.applicantId === currentUser
+    );
+
+    const totalApplications = userApplications.length;
+
+    const pendingApplications = userApplications.filter(
         (app) => app.status === "pending"
     ).length;
 
-    const shortlistedApplications = applications.filter(
+    const shortlistedApplications = userApplications.filter(
         (app) => app.status === "shortlisted"
     ).length;
 
-    const rejectedApplications = applications.filter(
+    const rejectedApplications = userApplications.filter(
         (app) => app.status === "rejected"
     ).length;
+
 
     return (
         <>

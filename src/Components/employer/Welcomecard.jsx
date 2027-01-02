@@ -1,8 +1,17 @@
-import "./welcomecard.css"
+
+import "./welcomecard.css";
 import { useNavigate } from "react-router-dom";
+
 function Welcomecard() {
     const navigate = useNavigate();
-    const details = JSON.parse(localStorage.getItem("Employ-Details"));
+
+    const currentEmployer = localStorage.getItem("currentEmployer");
+
+    const profileDetails = currentEmployer
+        ? localStorage.getItem(`Employ-Details_${currentEmployer}`)
+        : null;
+
+    const details = JSON.parse(profileDetails || "null");
 
     return (
         <div className="employer-welcome">

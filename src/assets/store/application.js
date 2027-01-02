@@ -1,3 +1,4 @@
+
 import { createSlice } from "@reduxjs/toolkit";
 
 const applicationSlice = createSlice({
@@ -12,7 +13,7 @@ const applicationSlice = createSlice({
       const alreadyApplied = state.applications.some(
         (app) =>
           app.jobId === action.payload.jobId &&
-          app.applicantId === action.payload.applicantId,
+          app.applicantId === action.payload.applicantId
       );
 
       if (!alreadyApplied) {
@@ -23,7 +24,9 @@ const applicationSlice = createSlice({
     updateApplicationStatus: (state, action) => {
       const { id, status } = action.payload;
 
-      const application = state.applications.find((app) => app.id === id);
+      const application = state.applications.find(
+        (app) => app.id === id
+      );
 
       if (application) {
         application.status = status;
@@ -32,13 +35,21 @@ const applicationSlice = createSlice({
 
     removeApplication: (state, action) => {
       state.applications = state.applications.filter(
-        (app) => app.id !== action.payload,
+        (app) => app.id !== action.payload
       );
+    },
+
+    setApplications: (state, action) => {
+      state.applications = action.payload;
     },
   },
 });
 
-export const { addApplication, updateApplicationStatus, removeApplication } =
-  applicationSlice.actions;
+export const {
+  addApplication,
+  updateApplicationStatus,
+  removeApplication,
+  setApplications,
+} = applicationSlice.actions;
 
 export default applicationSlice.reducer;

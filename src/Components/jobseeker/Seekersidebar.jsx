@@ -1,29 +1,46 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./jobsidebar.css";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
+import { setSavedJobs } from "../../assets/store/savedjobs";
+import { setViewedJobs } from "../../assets/store/viewedjobs";
 
 function SeekerSidebar() {
-  const navigate = useNavigate()
-  const check = localStorage.getItem("Details")  
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  const currentUser = localStorage.getItem("currentUser");
+
   const jobs = useSelector((state) => state.job.jobs);
   const [open, setOpen] = useState(false);
-  if(check == null){
-    alert("You are yet to login")
-    navigate("/login")
-  }
-  const closeMenu = () => setOpen(false);
-  const logOut = ()=>{
-    const cofirmLogout = window.confirm("Are you sure you want to log-out")
-    if(cofirmLogout){
-      
 
-      localStorage.removeItem("Details")
-
-      navigate("/register/login")
+  useEffect(() => {
+    if (!currentUser) {
+      alert("You are yet to login");
+      navigate("/register/login");
     }
-  }
+  }, [currentUser, navigate]);
+
+  const closeMenu = () => setOpen(false);
+
+  const logOut = () => {
+    const confirmLogout = window.confirm(
+      "Are you sure you want to log-out?"
+    );
+
+    if (confirmLogout) {
+      // Clear the active login identity
+      localStorage.removeItem("currentUser");
+
+      // Clear personal Redux data from the current session
+      dispatch(setSavedJobs([]));
+      dispatch(setViewedJobs([]));
+
+      navigate("/register/login");
+    }
+  };
+
   return (
     <>
       {/* Hamburger Button */}

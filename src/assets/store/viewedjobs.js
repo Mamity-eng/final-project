@@ -1,10 +1,11 @@
+
 import { createSlice } from "@reduxjs/toolkit";
 
 const viewedJobsSlice = createSlice({
   name: "viewedJobs",
 
   initialState: {
-    viewedJobs: []
+    viewedJobs: [],
   },
 
   reducers: {
@@ -16,10 +17,14 @@ const viewedJobsSlice = createSlice({
       if (!alreadyViewed) {
         state.viewedJobs.push(action.payload);
       }
-    }
-  }
+    },
+
+    setViewedJobs: (state, action) => {
+      state.viewedJobs = action.payload;
+    },
+  },
 });
 
-export const { addViewedJob } = viewedJobsSlice.actions;
+export const { addViewedJob, setViewedJobs } = viewedJobsSlice.actions;
 
 export default viewedJobsSlice.reducer;

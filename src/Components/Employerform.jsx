@@ -12,6 +12,7 @@ import { useNavigate,Link } from "react-router-dom";
 import './employer.css'
 function Employer() {
     const navigate  = useNavigate()
+    const [showPassword, setShowPassword] = useState(false);
     const [accountType, setaccountType] = useState('Employer')
   const formik = useFormik({
     initialValues: {
@@ -57,7 +58,7 @@ function Employer() {
             accountType
         };
 
-        localStorage.setItem("Employ-Details", JSON.stringify(account))
+        localStorage.setItem(`Employ-Details_${account.values.email}`, JSON.stringify(account))
         alert("Your account has been created successfully!")
         navigate("/register/employer/login")
     }
@@ -102,6 +103,7 @@ function Employer() {
               <Field
                 placeholder="Email Address"
                 name="email"
+                type="email"
                 value={formik.values.email}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
@@ -128,27 +130,42 @@ function Employer() {
                 </div>
               )}
             </div>
-            <div className="col-12 col-md-6">
-              <Field
-                
-                placeholder="Password"
-                name="password"
-                value={formik.values.password}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                className="form-control form-control-lg"
-              />
-              {formik.touched.password && formik.errors.password && (
-                <div className="text-danger small mt-1">
-                  {formik.errors.password}
-                </div>
-              )}
-            </div>
+           <div className="position-relative col-12 col-md-6">
+  <Field
+    type={showPassword ? "text" : "password"}
+    name="password"
+    placeholder="Enter your password"
+    value={formik.values.password}
+    onChange={formik.handleChange}
+    onBlur={formik.handleBlur}
+    className="form-control form-control-lg"
+  />
+
+  <i
+    className={`bi ${showPassword ? "bi-eye-slash" : "bi-eye"}`}
+    onClick={() => setShowPassword(!showPassword)}
+    style={{
+      position: "absolute",
+      right: "15px",
+      top: "50%",
+      transform: "translateY(-50%)",
+      cursor: "pointer",
+      zIndex: 5
+    }}
+  ></i>
+
+  {formik.touched.password && formik.errors.password && (
+    <div className="text-danger small mt-1">
+      {formik.errors.password}
+    </div>
+  )}
+</div>
             <div className="col-12 col-md-6">
               <Field
               
                 placeholder="Confirm password"
                 name="passwordConfirm"
+                type="password"
                 value={formik.values.passwordConfirm}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}

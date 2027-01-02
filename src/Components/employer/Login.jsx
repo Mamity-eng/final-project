@@ -3,26 +3,27 @@ import {
   Form,
   Formik,
   Field,
-  ErrorMessage,
   useFormik,
-  validateYupSchema,
 } from "formik";
 import { useState } from "react";
 import * as yup from "yup";
 import { useNavigate, Link } from "react-router-dom";
-import "./emplogin.css"
+import "./emplogin.css";
 
 function Emplogin() {
-    const item = JSON.parse(localStorage.getItem("Employ-Details"));
+  const [showPassword, setShowPassword] = useState(false);
+
   const navigate = useNavigate();
+
   const formik = useFormik({
     initialValues: {
       companyName: "",
       email: "",
       password: "",
     },
+
     validationSchema: yup.object({
-        companyName: yup.string().trim().required("Company name is required"),
+      companyName: yup.string().trim().required("Company name is required"),
       email: yup
         .string()
         .email("Enter a valid email")
@@ -32,26 +33,37 @@ function Emplogin() {
         .min(8, "Password must be at least 8 characters")
         .required("Password is required"),
     }),
-    onSubmit: (values) => {
-      if (
-        item.values.email != values.email ||
-        item.values.password != values.password ||
-        item.values.companyName != values.companyName
-      ) {
-        (alert("Login Failed, Try signing up again."), navigate("/employer"));
-      } else {
-        alert("Login Successful");
-        navigate("/employer/dashboard")
-      }
 
-      
+    onSubmit: (values) => {
+      const account = JSON.parse(
+        localStorage.getItem(`Employ-Details_${values.email}`)
+      );
+
+      if (
+        !account ||
+        account.values.email !== values.email ||
+        account.values.password !== values.password ||
+        account.values.companyName !== values.companyName
+      ) {
+        alert("Login Failed. Check your company name, email and password.");
+      } else {
+        // Remove any previous jobseeker login
+        localStorage.removeItem("currentUser");
+
+        // Save the current employer
+        localStorage.setItem("currentEmployer", values.email);
+
+        alert("Login Successful");
+        navigate("/employer/dashboard");
+      }
     },
   });
-  return(
+
+  return (
     <>
-        <Formik>
-        <Form onSubmit={formik.handleSubmit} className="emplogin-form" >
-            <div>
+      <Formik>
+        <Form onSubmit={formik.handleSubmit} className="emplogin-form">
+          <div>
             <Field
               placeholder="Company's Name"
               name={"companyName"}
@@ -66,10 +78,12 @@ function Emplogin() {
               </div>
             )}
           </div>
+
           <div>
             <Field
               placeholder="Email Address"
               name={"email"}
+              type="email"
               value={formik.values.email}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
@@ -81,15 +95,30 @@ function Emplogin() {
               </div>
             )}
           </div>
-          <div>
+
+          <div className="position-relative">
             <Field
-              placeholder="Password"
-              name={"password"}
+              type={showPassword ? "text" : "password"}
+              name="password"
+              placeholder="Enter your password"
               value={formik.values.password}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
-              className="form-control form-control-lg m-2"
+              className="form-control form-control-lg"
             />
+
+            <i
+              className={`bi ${showPassword ? "bi-eye-slash" : "bi-eye"}`}
+              onClick={() => setShowPassword(!showPassword)}
+              style={{
+                position: "absolute",
+                right: "15px",
+                top: "50%",
+                transform: "translateY(-50%)",
+                cursor: "pointer",
+              }}
+            ></i>
+
             {formik.touched.password && formik.errors.password && (
               <div className="text-danger small mt-1">
                 {formik.errors.password}
@@ -98,7 +127,10 @@ function Emplogin() {
           </div>
 
           <div className="text-end mt-2">
-            <Link to="/forgot-password" className="forgot-password-link">
+            <Link
+              to="/register/forgot-password"
+              className="forgot-password-link"
+            >
               Forgot Password?
             </Link>
           </div>
@@ -113,6 +145,7 @@ function Emplogin() {
         </Form>
       </Formik>
     </>
-  )
+  );
 }
+
 export default Emplogin;

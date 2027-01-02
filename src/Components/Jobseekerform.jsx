@@ -8,11 +8,12 @@ import {
 } from "formik";
 import { useState } from "react";
 import * as yup from "yup";
-import { useNavigate,Link } from "react-router-dom";
-import "./seeker.css"
+import { useNavigate, Link } from "react-router-dom";
+import "./seeker.css";
 function Jobseeker() {
-    const navigate  = useNavigate();
-    const [accountType, setaccountType] = useState('Job-seeker')
+  const navigate = useNavigate();
+  const [showPassword, setShowPassword] = useState(false);
+  const [accountType, setaccountType] = useState("Job-seeker");
   const formik = useFormik({
     initialValues: {
       firstname: "",
@@ -32,29 +33,35 @@ function Jobseeker() {
         .string()
         .min(8, "Password must be at least 8 characters")
         .required("Password is required"),
-      phonenumber: yup.string().required("Phone number is required").min(7, "Password must be at least 8 characters"),
+      phonenumber: yup
+        .string()
+        .required("Phone number is required")
+        .min(7, "Phone number must be at least 7 characters"),
     }),
-    onSubmit:(values)=>{
-        const account = {
-            values,
-            accountType
-        };
+    onSubmit: (values) => {
+      const account = {
+        values,
+        accountType,
+      };
 
-        localStorage.setItem("Details", JSON.stringify(account))
-        alert("Your account has been created successfully!")
-        navigate("/register/login")
-    }
-    
+      localStorage.setItem(
+        `Details_${account.values.email}`,
+        JSON.stringify(account),
+      );
+      alert("Your account has been created successfully!");
+      navigate("/register/login");
+    },
   });
 
-  const style = {
-    margin: "10px 0px 10px 50px",
-  };
+  
 
   return (
     <>
       <Formik>
-        <Form onSubmit={formik.handleSubmit} className="container py-4 jobseeker-form">
+        <Form
+          onSubmit={formik.handleSubmit}
+          className="container py-4 jobseeker-form"
+        >
           <div className="row g-3">
             <div className="col-12 col-md-6">
               <Field
@@ -66,10 +73,10 @@ function Jobseeker() {
                 className="form-control form-control-lg"
               />
               {formik.touched.firstname && formik.errors.firstname && (
-            <div className="text-danger small mt-1">
-              {formik.errors.firstname}
-            </div>
-          )}
+                <div className="text-danger small mt-1">
+                  {formik.errors.firstname}
+                </div>
+              )}
             </div>
 
             <div className="col-12 col-md-6">
@@ -82,40 +89,55 @@ function Jobseeker() {
                 className="form-control form-control-lg"
               />
               {formik.touched.lastname && formik.errors.lastname && (
-            <div className="text-danger small mt-1">
-              {formik.errors.lastname}
-            </div>
-          )}
+                <div className="text-danger small mt-1">
+                  {formik.errors.lastname}
+                </div>
+              )}
             </div>
 
             <div className="col-12 col-md-6">
               <Field
                 placeholder="Email Address"
                 name="email"
+                type="email"
                 value={formik.values.email}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
                 className="form-control form-control-lg"
               />
-               <div className="text-danger small mt-1">
-              {formik.errors.email}
+              <div className="text-danger small mt-1">
+                {formik.errors.email}
+              </div>
             </div>
-            </div>
-            <div className="col-12 col-md-6">
+            <div className="position-relative col-12 col-md-6">
               <Field
-              
-                placeholder="Password"
+                type={showPassword ? "text" : "password"}
                 name="password"
+                placeholder="Enter your password"
                 value={formik.values.password}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
                 className="form-control form-control-lg"
               />
+
+              <i
+                className={`bi ${showPassword ? "bi-eye-slash" : "bi-eye"}`}
+                onClick={() => setShowPassword(!showPassword)}
+                style={{
+                  position: "absolute",
+                  right: "15px",
+                  top: "50%",
+                  transform: "translateY(-50%)",
+                  cursor: "pointer",
+                  zIndex: 5,
+                }}
+              ></i>
+
               {formik.touched.password && formik.errors.password && (
-            <div className="text-danger small mt-1">
-              {formik.errors.password}
-            </div>
-          )}
+                <div className="text-danger small mt-1">
+                  {formik.errors.password}
+                </div>
+              )}
             </div>
             <div className="col-12 col-md-6">
               <Field
@@ -127,21 +149,23 @@ function Jobseeker() {
                 className="form-control form-control-lg"
               />
               {formik.touched.phonenumber && formik.errors.phonenumber && (
-            <div className="text-danger small mt-1">
-              {formik.errors.phonenumber}
+                <div className="text-danger small mt-1">
+                  {formik.errors.phonenumber}
+                </div>
+              )}
             </div>
-          )}
-            </div>
-        </div>
+          </div>
           <button
             type="submit"
             className="btn btn-primary btn-lg w-100 rounded-3 shadow-sm fw-semibold mt-5 mb-0"
           >
             <i className="bi bi-person-fill me-2"></i>
-             Create Account
+            Create Account
           </button>
-          
-          <p className="mt-3">Already have an account <Link to={"/register/login"}>Login</Link></p>
+
+          <p className="mt-3">
+            Already have an account <Link to={"/register/login"}>Login</Link>
+          </p>
         </Form>
       </Formik>
     </>

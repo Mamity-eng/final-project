@@ -63,7 +63,7 @@ function Register() {
               </div>
             </Link>
           </div>
-          <div>
+          <div className="out">
             <Outlet />
             
           </div>

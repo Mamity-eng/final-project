@@ -208,7 +208,9 @@
         display: flex;
         flex-direction: column;
     }
-
+    .out{
+        margin-right: 30px;
+    }
     .first-column {
         position: relative;
         top: auto;

@@ -14,10 +14,20 @@ import applicationReducer from "./assets/store/application";
 import viewedJobsReducer from "./assets/store/viewedjobs.js";
 import savedJobsReducer from './assets/store/savedjobs.js';
 
+const currentUser = localStorage.getItem("currentUser");
+
 const initialJobs = JSON.parse(localStorage.getItem("jobs")) || [];
-const initialApplications = JSON.parse(localStorage.getItem("applications")) || [];
-const initialViewedJobs = JSON.parse(localStorage.getItem("viewedJobs")) || [];
-const initialSavedJobs = JSON.parse(localStorage.getItem("savedJobs")) || [];
+
+const initialApplications =
+  JSON.parse(localStorage.getItem("applications")) || [];
+
+const initialViewedJobs = currentUser
+  ? JSON.parse(localStorage.getItem(`viewedJobs_${currentUser}`)) || []
+  : [];
+
+const initialSavedJobs = currentUser
+  ? JSON.parse(localStorage.getItem(`savedJobs_${currentUser}`)) || []
+  : [];
 
 export const store = configureStore({
   reducer: {
@@ -43,9 +53,13 @@ export const store = configureStore({
     }
   }
 });
+let previousViewedJobs = store.getState().viewedJobs.viewedJobs;
+let previousSavedJobs = store.getState().savejobs.savejobs;
+
 store.subscribe(() => {
   const state = store.getState();
 
+  // Shared data
   localStorage.setItem("jobs", JSON.stringify(state.job.jobs));
 
   localStorage.setItem(
@@ -53,15 +67,25 @@ store.subscribe(() => {
     JSON.stringify(state.applications.applications)
   );
 
-  localStorage.setItem(
-    "viewedJobs",
-    JSON.stringify(state.viewedJobs.viewedJobs)
-  );
+  // Personal data
+  const activeUser = localStorage.getItem("currentUser");
 
-  localStorage.setItem(
-    "savedJobs",
-    JSON.stringify(state.savejobs.savejobs)
-  );
+  if (activeUser && state.viewedJobs.viewedJobs !== previousViewedJobs) {
+    localStorage.setItem(
+      `viewedJobs_${activeUser}`,
+      JSON.stringify(state.viewedJobs.viewedJobs)
+    );
+  }
+
+  if (activeUser && state.savejobs.savejobs !== previousSavedJobs) {
+    localStorage.setItem(
+      `savedJobs_${activeUser}`,
+      JSON.stringify(state.savejobs.savejobs)
+    );
+  }
+
+  previousViewedJobs = state.viewedJobs.viewedJobs;
+  previousSavedJobs = state.savejobs.savejobs;
 });
 
 createRoot(document.getElementById('root')).render(

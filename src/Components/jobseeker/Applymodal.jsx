@@ -1,19 +1,22 @@
-import { useFormik } from "formik";
 
+import { useFormik } from "formik";
 import * as yup from "yup";
 import { addApplication } from "../../assets/store/application";
 import { useDispatch, useSelector } from "react-redux";
 import { addViewedJob } from "../../assets/store/viewedjobs";
+
 function ApplyModal({ show, onClose, job }) {
   const dispatch = useDispatch();
-  const currentUser = JSON.parse(localStorage.getItem("Details"));
-  const applications = useSelector((state) => state.applications.applications);
-  const handleViewDetails = () => {};
-  const applicantId =
-  currentUser?.id ??
-  currentUser?.values?.id ??
-  currentUser?.values?.email ??
-  currentUser?.email;
+
+  // Get the currently logged-in jobseeker
+  const currentUser = localStorage.getItem("currentUser");
+
+  const applications = useSelector(
+    (state) => state.applications.applications
+  );
+
+  const applicantId = currentUser;
+
   const formik = useFormik({
     initialValues: {
       fullname: "",
@@ -32,22 +35,20 @@ function ApplyModal({ show, onClose, job }) {
     }),
 
     onSubmit: (values) => {
-      const newApplication = {
-        ...values,
-        id: Date.now(),
-        jobId: job.id,
-        jobTitle: job.jobtitle,
-        companyName: job.companyname,
-        employerId: job.employerId,
-        applicantId: applicantId,
-        status: "pending",
-        appliedDate: new Date().toLocaleDateString(),
-      };
-      const currentUser = JSON.parse(localStorage.getItem("Details")) || {};
+      if (!currentUser) {
+        alert("Please log in as a jobseeker before applying.");
+        return;
+      }
 
+      if (!job.employerId) {
+        alert("This job does not have an employer account assigned.");
+        return;
+      }
 
       const alreadyApplied = applications.some(
-        (app) => app.jobId === job.id && app.applicantId === applicantId,
+        (app) =>
+          app.jobId === job.id &&
+          app.applicantId === applicantId
       );
 
       if (alreadyApplied) {
@@ -56,18 +57,35 @@ function ApplyModal({ show, onClose, job }) {
         return;
       }
 
+      const newApplication = {
+        ...values,
+        id: Date.now(),
+        jobId: job.id,
+        jobTitle: job.jobtitle,
+        companyName: job.companyname,
+
+        // Identify both accounts
+        employerId: job.employerId,
+        applicantId: applicantId,
+
+        status: "pending",
+        appliedDate: new Date().toLocaleDateString(),
+      };
+
       dispatch(addApplication(newApplication));
+
       dispatch(
         addViewedJob({
           id: job.id,
           jobTitle: job.jobtitle,
           companyName: job.companyname,
-        }),
+        })
       );
 
       console.log("Application submitted:", newApplication);
 
       formik.resetForm();
+      alert("Your application has been submitted successfully!");
       onClose();
     },
   });
@@ -82,6 +100,7 @@ function ApplyModal({ show, onClose, job }) {
     >
       <div className="modal-dialog modal-dialog-centered">
         <div className="modal-content rounded-4">
+
           <div className="modal-header">
             <div>
               <h5 className="modal-title fw-bold">Apply for Job</h5>
@@ -99,8 +118,10 @@ function ApplyModal({ show, onClose, job }) {
 
           <form onSubmit={formik.handleSubmit}>
             <div className="modal-body">
+
               <div className="mb-3">
                 <label className="form-label">Full Name</label>
+
                 <input
                   type="text"
                   name="fullname"
@@ -108,6 +129,7 @@ function ApplyModal({ show, onClose, job }) {
                   placeholder="Enter your full name"
                   {...formik.getFieldProps("fullname")}
                 />
+
                 {formik.touched.fullname && formik.errors.fullname && (
                   <div className="text-danger small">
                     {formik.errors.fullname}
@@ -117,6 +139,7 @@ function ApplyModal({ show, onClose, job }) {
 
               <div className="mb-3">
                 <label className="form-label">Email Address</label>
+
                 <input
                   type="email"
                   name="email"
@@ -124,13 +147,17 @@ function ApplyModal({ show, onClose, job }) {
                   placeholder="Enter your email"
                   {...formik.getFieldProps("email")}
                 />
+
                 {formik.touched.email && formik.errors.email && (
-                  <div className="text-danger small">{formik.errors.email}</div>
+                  <div className="text-danger small">
+                    {formik.errors.email}
+                  </div>
                 )}
               </div>
 
               <div className="mb-3">
                 <label className="form-label">Phone Number</label>
+
                 <input
                   type="tel"
                   name="phone"
@@ -138,13 +165,17 @@ function ApplyModal({ show, onClose, job }) {
                   placeholder="Enter your phone number"
                   {...formik.getFieldProps("phone")}
                 />
+
                 {formik.touched.phone && formik.errors.phone && (
-                  <div className="text-danger small">{formik.errors.phone}</div>
+                  <div className="text-danger small">
+                    {formik.errors.phone}
+                  </div>
                 )}
               </div>
 
               <div className="mb-3">
                 <label className="form-label">Cover Letter</label>
+
                 <textarea
                   name="coverletter"
                   className="form-control"
@@ -152,6 +183,7 @@ function ApplyModal({ show, onClose, job }) {
                   placeholder="Tell the employer why you're suitable..."
                   {...formik.getFieldProps("coverletter")}
                 ></textarea>
+
                 {formik.touched.coverletter && formik.errors.coverletter && (
                   <div className="text-danger small">
                     {formik.errors.coverletter}
@@ -161,6 +193,7 @@ function ApplyModal({ show, onClose, job }) {
 
               <div className="mb-3">
                 <label className="form-label">Experience Level</label>
+
                 <select
                   name="experiencelevel"
                   className="form-select"
@@ -171,6 +204,7 @@ function ApplyModal({ show, onClose, job }) {
                   <option value="Intermediate Level">Intermediate Level</option>
                   <option value="Senior Level">Senior Level</option>
                 </select>
+
                 {formik.touched.experiencelevel &&
                   formik.errors.experiencelevel && (
                     <div className="text-danger small">
@@ -178,10 +212,15 @@ function ApplyModal({ show, onClose, job }) {
                     </div>
                   )}
               </div>
+
             </div>
 
             <div className="modal-footer">
-              <button type="button" className="btn btn-light" onClick={onClose}>
+              <button
+                type="button"
+                className="btn btn-light"
+                onClick={onClose}
+              >
                 Cancel
               </button>
 
@@ -190,6 +229,7 @@ function ApplyModal({ show, onClose, job }) {
                 <i className="bi bi-send-fill ms-2"></i>
               </button>
             </div>
+
           </form>
         </div>
       </div>

@@ -1,26 +1,34 @@
+
 import { useSelector, useDispatch } from "react-redux";
 import { updateApplicationStatus } from "../../assets/store/application";
 import { useParams } from "react-router-dom";
 import "./viewapplicants.css";
 
-function ViewApplicants() {
+function ViewApplicants({ jobId: propJobId }) {
+  const dispatch = useDispatch();
+  const { jobId: routeJobId } = useParams();
 
-    const dispatch = useDispatch();
-    const { jobId } = useParams();
+  const jobId = propJobId ?? routeJobId;
 
-    const applications = useSelector(
-        (state) => state.applications.applications
-    );
+  const currentEmployer = localStorage.getItem("currentEmployer");
 
-    
+  const applications = useSelector(
+    (state) => state.applications.applications
+  );
 
-const jobApplications = applications.filter(
-    (app) => !jobId || String(app.jobId) === jobId
-);
+  const employerApplications = applications.filter(
+    (app) => app.employerId === currentEmployer
+  );
 
-    const handleStatus = (id, status) => {
-        dispatch(updateApplicationStatus({ id, status }));
-    };
+  const jobApplications = employerApplications.filter(
+    (app) => !jobId || String(app.jobId) === String(jobId)
+  );
+
+  const handleStatus = (id, status) => {
+    dispatch(updateApplicationStatus({ id, status }));
+  };
+
+  // Keep the rest of your existing JSX here.
 
     return (
         <div className="container p-4 applicants-page">

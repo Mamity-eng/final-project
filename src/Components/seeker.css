@@ -75,9 +75,11 @@
   .jobseeker-form .form-control {
     padding: 11px 12px;
     font-size: 13px;
+    width: 100%;
   }
 
   .jobseeker-form .btn-primary {
     font-size: 14px;
+    margin-left: 10px;
   }
 }

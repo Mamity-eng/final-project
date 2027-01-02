@@ -1,42 +1,55 @@
+
 import { useState } from "react";
 import EmployerJobCard from "./EmployerJobCard";
 import { useSelector, useDispatch } from "react-redux";
 import { deleteJob } from "../../assets/store/jobslice";
 import ViewApplicants from "./Viewapplicants";
-import "./postedjobs.css"
-function Postedjobs() {
-    
+import "./postedjobs.css";
 
-const [selectedJob, setSelectedJob] = useState(null);
+function Postedjobs() {
+    const [selectedJob, setSelectedJob] = useState(null);
+
     const jobs = useSelector((state) => state.job.jobs);
+
     const applications = useSelector(
         (state) => state.applications.applications
     );
 
-    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+    // Get the currently logged-in employer's email
+    const currentEmployer = localStorage.getItem("currentEmployer");
 
+    // Display only jobs posted by this employer
     const employerJobs = jobs.filter(
-        (job) => job.employerId === currentUser?.id
-    );
-    const dispatch = useDispatch();
-    const handleView = (id) => {
-    setSelectedJob(id);
-};
-const handleDelete = (id) => {
-    const confirmDelete = window.confirm(
-        "Are you sure you want to delete this job?"
+        (job) => job.employerId === currentEmployer
     );
 
-    if (confirmDelete) {
-        dispatch(deleteJob(id));
-    }
-};
+    const dispatch = useDispatch();
+
+    const handleView = (id) => {
+        setSelectedJob(id);
+    };
+
+    const handleDelete = (id) => {
+        const confirmDelete = window.confirm(
+            "Are you sure you want to delete this job?"
+        );
+
+        if (confirmDelete) {
+            dispatch(deleteJob(id));
+
+            // Close applicants view if the deleted job was selected
+            if (selectedJob === id) {
+                setSelectedJob(null);
+            }
+        }
+    };
 
     return (
         <div className="d-flex flex-wrap gap-4 data">
 
             {employerJobs.map((job) => {
 
+                // Count applications for this particular job
                 const applicationCount = applications.filter(
                     (app) => app.jobId === job.id
                 ).length;
@@ -54,16 +67,24 @@ const handleDelete = (id) => {
                         postedDate={job.posteddate}
                         applicationCount={applicationCount}
                         onDelete={handleDelete}
-                        
                         onView={handleView}
                     />
                 );
             })}
-            {
-                selectedJob &&(
-                    <ViewApplicants jobId={selectedJob}/>
-                )
-            }
+
+            {employerJobs.length === 0 && (
+                <div className="text-center w-100 py-5">
+                    <i className="bi bi-briefcase fs-1 text-secondary"></i>
+                    <h5 className="mt-3">No Jobs Posted Yet</h5>
+                    <p className="text-muted">
+                        Your job postings will appear here.
+                    </p>
+                </div>
+            )}
+
+            {selectedJob && (
+                <ViewApplicants jobId={selectedJob} />
+            )}
 
         </div>
     );
